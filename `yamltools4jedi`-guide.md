@@ -1,12 +1,22 @@
-`yamltools4jedi` makes it easy to read and edit super YAML files with tens of thousands of lines by focusing on small, targeted blocks one at a time. A YAML file contains many blocks and `yamltools4jedi` supports the following opeations:
+# Installation
+```
+pip install yamltools4jedi
+```
+# Guide
+`yamltools4jedi` allow users easily read and edit super YAML files (with tens of thousands of lines) by focusing on small, targeted blocks one at a time, which is less prone to errors.     
+
+A YAML file contains many blocks and `yamltools4jedi` supports the following opeations:
 - dump a YAML block to stdout or a file
-- drop a YAML block  (eg., we can drop an observer/filter; or we can drop the static BEC component to run pure 3DEnVAR)
-- modify a block to another block (eg., we can modify the first BEC component from BUMP to GSIB, etc)
+- drop a YAML block  _(eg., we can drop an observer/filter; or we can drop the static BEC component to run pure 3DEnVAR)_
+- modify a block to another block _(eg., we can modify the first BEC component from BUMP to GSIB, etc)_
 - split a massive YAML file into individual observers/filters for easy viewing, editing and comparison.
 - pack split individual observers/filters into a JEDI-ready super YAML file
 
-A quick demo is provided by `tests/op_hifiyaml.py` and `tests/op_info_getkf.py`
+Quick demo can be found at [`tests/op_hifiyaml.py`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/op_hifiyaml.py) and [`tests/op_info_getkf.py`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/op_info_getkf.py).    
+- The first one demonstrates basic `dump`, `drop`, `modify`, `split`, `pack` operations.    
+- The second one demonstrates how to quickly convert a getkf.yaml from the `observer` model to the `solver` or `post observer` modes and how to utilize the GSI `convinfo` and `satinfo` files to manage observers in a JEDI YAML file to be assimilated by JEDI.
 
+[`tests/test_hifiyaml.sh`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/test_hifiyaml.sh) collects commands to run some quick start tests:
 ```
 rm -rf tmp
 mkdir -p tmp
