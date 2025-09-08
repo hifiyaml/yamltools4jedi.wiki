@@ -1,3 +1,6 @@
+
+<img width="150" height="150" alt="yamltools4jedi" src="https://github.com/user-attachments/assets/7b438c54-d00d-4dcd-8f41-46fc6983eb99" />
+
 # Installation
 ```
 pip install yamltools4jedi
