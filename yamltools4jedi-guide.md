@@ -3,20 +3,20 @@
 pip install yamltools4jedi
 ```
 # Guide
-`yamltools4jedi` allow users easily read and edit super YAML files (with tens of thousands of lines) by focusing on small, targeted blocks one at a time, which is less prone to errors.     
+`yamltools4jedi` helps users easily read and edit super YAML files (which may contain tens of thousands of lines) by focusing on small, targeted blocks one at a time—making the process less error-prone.     
 
-A YAML file contains many blocks and `yamltools4jedi` supports the following opeations:
+A YAML file typically contains many blocks and `yamltools4jedi` supports the following operations on blocks:
 - dump a YAML block to stdout or a file
 - drop a YAML block  _(eg., we can drop an observer/filter; or we can drop the static BEC component to run pure 3DEnVAR)_
 - modify a block to another block _(eg., we can modify the first BEC component from BUMP to GSIB, etc)_
-- split a massive YAML file into individual observers/filters for easy viewing, editing and comparison.
-- pack split individual observers/filters into a JEDI-ready super YAML file
+- split a massive YAML file into individual observers/filters for easier viewing, editing and comparison. Check [example 1](https://github.com/hifiyaml/yamltools4jedi/tree/main/tests/ref_hifiyaml/split.default_2/adpsfc_t187)&emsp;[example 2](https://github.com/guoqing-noaa/myrrfsyamls/tree/main/ncar_global_hybrid3denvar/obs/amsua_metop-a)
+- re-pack split individual observers/filters into a JEDI-ready super YAML file
 
-Quick demo can be found at [`tests/op_hifiyaml.py`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/op_hifiyaml.py) and [`tests/op_info_getkf.py`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/op_info_getkf.py).    
-- The first one demonstrates basic `dump`, `drop`, `modify`, `split`, `pack` operations.    
-- The second one demonstrates how to quickly convert a getkf.yaml from the `observer` model to the `solver` or `post observer` modes and how to utilize the GSI `convinfo` and `satinfo` files to manage observers in a JEDI YAML file to be assimilated by JEDI.
+Quick demos are available in:
+- [`tests/op_hifiyaml.py`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/op_hifiyaml.py) -- shows the basic `dump`, `drop`, `modify`, `split`, `pack` operations.    
+- [`tests/op_info_getkf.py`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/op_info_getkf.py) -- demonstrates how to quickly convert a getkf.yaml from the `observer` model to the `solver` or `post observer` modes and how to utilize the GSI `convinfo` and `satinfo` files to manage observers in a JEDI YAML file for assimilation.
 
-[`tests/test_hifiyaml.sh`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/test_hifiyaml.sh) collects commands to run some quick start tests:
+For quick start testing, see: [`tests/test_hifiyaml.sh`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/test_hifiyaml.sh) (run it under the `tests` directory):
 ```
 rm -rf tmp
 mkdir -p tmp
@@ -77,3 +77,18 @@ else
   echo "test failed, different results from 'diff -r tmp ref_hifiyaml'!"
 fi
 ```
+# Under the hood
+`yamltools4jedi` supports two different backends:
+1. [`PyYAML`](https://pyyaml.org/wiki/PyYAMLDocumentation)    
+
+`PyYAML` parses a JEDI YAML file into standard Python objects (dictionaries and lists), effectively representing the data as a tree structure. Once loaded, users can leverage powerful and intuitive Python language to perform a wide range of operations with ease.    
+
+The main drawback is that `PyYAML` does not preserve original YAML file formatting—comments are lost, anchors and aliases may be expanded, and list styles may change. This is often acceptable if `PyYAML` is the final stage of processing, but it may cause issues to users if further modifications are needed before the YAML file is finalized.    
+
+`yamltools4jedi` includes [a demo script](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/test_pyyaml.sh) showing how to use the `PyYAML` backend.
+
+2. [`hifiyaml`](https://github.com/hifiyaml/hifiyaml/wiki)    
+
+`hifiyaml` is a high-fidelity YAML parser and editor that preserves the original formatting—including comments, anchors, and aliases. It processes a JEDI YAML file as a list of lines, performing operations based on line content and indentation, while also understanding the relationships among lines, dictionaries, and lists.
+     
+Most `yamltools4jedi` commands work similarly between the two backends, though a few differences exist in specific cases due to their underlying design.
