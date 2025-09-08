@@ -1,5 +1,4 @@
-
-<img width="150" height="150" alt="yamltools4jedi" src="https://github.com/user-attachments/assets/7b438c54-d00d-4dcd-8f41-46fc6983eb99" />
+<img width="150" height="80" alt="yamltools4jedi2" src="https://github.com/user-attachments/assets/d7d950db-6c2a-4ca7-8961-9678dc1125b5" />
 
 # Installation
 ```
