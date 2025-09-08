@@ -91,6 +91,6 @@ The main drawback is that `PyYAML` does not preserve original YAML file formatti
 
 2. [`hifiyaml`](https://github.com/hifiyaml/hifiyaml/wiki)    
 
-`hifiyaml` is a high-fidelity YAML parser and editor that preserves the original formatting—including comments, anchors, and aliases. It processes a JEDI YAML file as a list of lines, performing operations based on line content and indentation, while also understanding the relationships among lines, dictionaries, and lists.
+`hifiyaml` is a high-fidelity YAML parser and editor that preserves the original formatting—including comments, anchors, and aliases, etc. It processes a JEDI YAML file as a list of lines, performing operations based on line content and indentation, while also understanding the relationships among lines, dictionaries, and lists.
      
 Most `yamltools4jedi` commands work similarly between the two backends, though a few differences exist in specific cases due to their underlying design.
