@@ -15,8 +15,8 @@ A YAML file typically contains many blocks and `yamltools4jedi` supports the fol
 - re-pack multiple individual observers/filters into one JEDI-DA-ready super YAML file
 
 Quick demos are available in:
-- [`tests/yth`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/yth) -- shows the basic `dump`, `drop`, `modify`, `split`, `pack` operations.    
-- [`tests/ythx`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/ythx) -- demonstrates how to quickly convert a getkf.yaml from the `observer` model to the `solver` or `post observer` modes and how to utilize the GSI `convinfo` and `satinfo` files to manage observers in a JEDI YAML file for assimilation.
+- [`tests/yt`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/yt) -- shows the basic `dump`, `drop`, `modify`, `split`, `pack` operations.    
+- [`tests/ytx`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/ytx) -- demonstrates how to quickly convert a getkf.yaml from the `observer` model to the `solver` or `post observer` modes and how to utilize the GSI `convinfo` and `satinfo` files to manage observers in a JEDI YAML file for assimilation.
 
 For quick start testing, see: [`tests/test_hifiyaml.sh`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/test_hifiyaml.sh) (run it under the `tests` directory):
 ```
