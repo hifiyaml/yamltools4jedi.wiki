@@ -5,9 +5,7 @@
 pip install yamltools4jedi
 ```
 # Guide
-Based on [`hifiyaml`](https://pypi.org/project/hifiyaml/), which is a High Fidelity WYSIWYG YAML parser and emitter than preserve exact formatting, `yamltools4jedi` helps users easily read and edit super YAML files (which may contain tens of thousands of lines) by focusing on small, targeted blocks one at a time—making the process less error-prone.     
-
-`yamltools4jedi` is 
+Based on [`hifiyaml`](https://pypi.org/project/hifiyaml/), which is a High Fidelity WYSIWYG YAML parser and emitter than exactly preserve exact formatting, `yamltools4jedi` helps users easily read and edit super YAML files (which may contain tens of thousands of lines) by focusing on small, targeted blocks one at a time—making the process less error-prone.     
 
 A YAML file typically contains many blocks and `yamltools4jedi` supports the following operations on blocks:
 - dump a YAML block to stdout or a file
