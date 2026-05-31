@@ -5,14 +5,16 @@
 pip install yamltools4jedi
 ```
 # Guide
-`yamltools4jedi` helps users easily read and edit super YAML files (which may contain tens of thousands of lines) by focusing on small, targeted blocks one at a time—making the process less error-prone.     
+Based on [`hifiyaml`](https://pypi.org/project/hifiyaml/), which is a High Fidelity WYSIWYG YAML parser and emitter than preserve exact formatting, `yamltools4jedi` helps users easily read and edit super YAML files (which may contain tens of thousands of lines) by focusing on small, targeted blocks one at a time—making the process less error-prone.     
+
+`yamltools4jedi` is 
 
 A YAML file typically contains many blocks and `yamltools4jedi` supports the following operations on blocks:
 - dump a YAML block to stdout or a file
 - drop a YAML block  _(eg., we can drop an observer/filter; or we can drop the static BEC component to run pure 3DEnVAR)_
-- modify a block to another block _(eg., we can modify the first BEC component from BUMP to GSIB, etc)_
+- modify a block to another block _(eg., we can modify the BUMPBEC to GSIBEC, etc)_
 - split a massive YAML file into individual observers/filters for easier viewing, editing and comparison. Check [example 1](https://github.com/hifiyaml/yamltools4jedi/tree/main/tests/ref_hifiyaml/split.default_2/adpsfc_t187)&emsp;[example 2](https://github.com/guoqing-noaa/myrrfsyamls/tree/main/ncar_global_hybrid3denvar/obs/amsua_metop-a)
-- re-pack split individual observers/filters into a JEDI-ready super YAML file
+- re-pack multiple individual observers/filters into one JEDI-DA-ready super YAML file
 
 Quick demos are available in:
 - [`tests/yth`](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/yth) -- shows the basic `dump`, `drop`, `modify`, `split`, `pack` operations.    
@@ -84,18 +86,3 @@ else
   echo "test failed, different results from 'diff -r tmp ref_hifiyaml'!"
 fi
 ```
-# Under the hood
-`yamltools4jedi` supports two different backends:
-1. [`PyYAML`](https://pyyaml.org/wiki/PyYAMLDocumentation)    
-
-`PyYAML` parses a JEDI YAML file into standard Python objects (dictionaries and lists), effectively representing the data as a tree structure. Once loaded, users can leverage powerful and intuitive Python language to perform a wide range of operations with ease.    
-
-The main drawback is that `PyYAML` does not preserve original YAML file formatting—comments are lost, anchors and aliases may be expanded, and list styles may change. This is often acceptable if `PyYAML` is the final stage of processing, but it may cause issues to users if further modifications are needed before the YAML file is finalized.    
-
-`yamltools4jedi` includes [a demo script](https://github.com/hifiyaml/yamltools4jedi/blob/main/tests/test_pyyaml.sh) showing how to use the `PyYAML` backend.
-
-2. [`hifiyaml`](https://github.com/hifiyaml/hifiyaml/wiki)    
-
-`hifiyaml` is a high-fidelity YAML parser and editor that preserves the original formatting—including comments, anchors, and aliases, etc. It processes a JEDI YAML file as a list of lines, performing operations based on line content and indentation, while also understanding the relationships among lines, dictionaries, and lists.
-     
-Most `yamltools4jedi` commands work similarly between the two backends, though a few differences exist in specific cases due to their underlying design.
