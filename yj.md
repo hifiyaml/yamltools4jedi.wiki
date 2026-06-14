@@ -3,32 +3,34 @@ This command line tool can:
  - Split, pack, compare super YAML files
  - dump, drop, modify any parts of a super YAML file.    
 
-It is ready to use as long as the [`yamltools4jedi`](https://pypi.org/project/yamltools4jedi/) package is installed in the current Python environment. If it has not been installed yet, run `pip install yamltools4jedi` to install it.     
+It is ready to use as long as the [`yamltools4jedi`](https://pypi.org/project/yamltools4jedi/) package is installed in the current Python environment.      
 - **Note1**: `yamltools4jedi` has been pre-installed in the `pyDAmonitor` Python environment on all supported RDHPCS and hence no extra installation is needed. Only need to load the `pyDAmonitor` module using `module load ush/load_pyDAmonitor.sh`.   
-- **Note2**: All the following processes are WYSIWYG, preserving the exact formatting of the original YAML files._
+- **Note2**: In platforms other than RDHPCS, if it has not been installed yet, run `pip install yamltools4jedi` to install it.
+- **Note2**: All the following processes are WYSIWYG, preserving the exact formatting of the original YAML files.
 
 ## 1. `yj split1 <file>`
-Split a super YAML files into small files per observers.    
+Split a super YAML files into small pieces per observers.    
 The split results are under `split1.<file>`
 
 ## 2. `yj split2 <file>`
-Split a super YAML files into small files per observers/filters.    
+Split a super YAML files into small pieces per observers/filters.    
 The split results are under `split2.<file>`
 This helps read/edit/update YAML configurations filter by filter and observer by observer
 
 ## 3. `yj pack <dir> [file]`
-Pack the split files generated in step1 or step2 into a super YAML file.    
-If a file name is provided, use it. Otherwise, the packed YAML file name defaults to `pack.<dir>` (if `split1` or `split2` appear in `<dir>`, they will be removed)
+Pack the split small pieces generated in step1 or step2 into a super YAML file.    
+If a file name is provided, use it.   
+Otherwise, the packed YAML file name defaults to `pack.<dir>` (if `split1` or `split2` appear in `<dir>`, they will be removed)
 
 ## 4. `yj  compare1 <file1> <file2>`
-Compare two super YAML files by common observers and also show the observers in one file but NOT in another file.
+Compare two super YAML files based on common observers and also show the observers in one file but NOT in another file.
 
 ## 5. `yj compare2 <file1> <file2>`
-Compare two super YAML files by common observers/filters and also show the observers/filters in one file but NOT in another file.
+Compare two super YAML files based on common observers/filters and also show the observers/filters in one file but NOT in another file.
 
 ## 6. `yj dump <file> <querystr>`
 Dump a subsection of a super YAML file referred to by `querystr`.    
-Check [this wiki](https://github.com/hifiyaml/hifiyaml/wiki/%60hifiyaml%60-guide#2-query-string-querystr) to understand more about what is a `querystr`.
+Check [this wiki](https://github.com/hifiyaml/hifiyaml/wiki/%60hifiyaml%60-guide#2-query-string-querystr) to learn more about what is a `querystr`.
 Example:
 ```
 yj dump jedivar.yaml "cost function/background"
@@ -42,14 +44,17 @@ yj drop jedivar.yaml "observations/observers"
 ```
 
 ## 8. `yj modify <file> <querystr> <new_block(_file)>`
-Modify a subsection of a super YAML file referred to by `querystr` to a new_block from either a string or a file
+Modify a subsection of a super YAML file referred to by `querystr` to a new_block from either a string or a file.   
 Example:
 ```
-yj modify jedivar.yaml "output/filename"  "filename: init.nc"  # change filename from mpasout.nc to init.nc at cold start cycles
+# change filename from mpasout.nc to init.nc at cold start cycles
+
+yj modify jedivar.yaml "output/filename"  "filename: init.nc"
 ```
 ```
-yj modify jedivar.yaml "cost function/background error/components/0/covariance" bec_bump.yaml
 # change the static BEC component from GSIBEC to BUMP BEC
+
+yj modify jedivar.yaml "cost function/background error/components/0/covariance" bec_bump.yaml
 ```
 
 
