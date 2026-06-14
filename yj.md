@@ -9,14 +9,14 @@ It is ready to use as long as the [`yamltools4jedi`](https://pypi.org/project/ya
 - **Note2**: In platforms other than RDHPCS, if it has not been installed yet, run `pip install yamltools4jedi` to install it.
 - **Note2**: All the following processes are **WYSIWYG**, preserving the exact formatting of the original YAML files.
 
-## 1. `yj split1 <file>`
+## 1. `yj split1 <file>` [dirname]
 Split a super YAML files into small pieces per observers.    
-The split results are under `split1.<file>`
+If optional [dirname] is not provided, the split results are under `split1.<file>`
 
-## 2. `yj split2 <file>`
+## 2. `yj split2 <file>` [dirname]
 Split a super YAML files into small pieces per observers/filters.    
-The split results are under `split2.<file>`
-This helps read/edit/update YAML configurations filter by filter and observer by observer
+If optional [dirname] is not provided, the split results are under `split2.<file>`.    
+This helps read/edit/update YAML configurations filter by filter and observer by observer.
 
 ## 3. `yj pack <dir> [file]`
 Pack the split small pieces generated in step1 or step2 into a super YAML file.    
@@ -32,16 +32,16 @@ Compare two super YAML files based on common observers/filters and also show the
 ## 6. `yj listobs <file>`
 List what observers are available in a super YAML file.
 
-## 7. `yj removeobs <file> <obs_str>`
+## 7. `yj removeobs <file> <obs_str> [file2]`
 Remove specified observers from a super YAML file.     
 Eg., `yj removeobs jedivar.yaml "t120,q120"`
 
-## 8. `yj keepobs <file> <obs_str>`
+## 8. `yj keepobs <file> <obs_str> [file2]`
 Only keep specified observers and remove all other observers from a super YAML file.     
 Eg., `yj keepobs jedivar.yaml "t133,q133,uv233"`
 
 ## 9. `yj dump <file> <querystr>`
-Dump a subsection of a super YAML file referred to by `querystr`.    
+Dump a yaml block of a super YAML file referred to by `querystr`.    
 Check [this wiki](https://github.com/hifiyaml/hifiyaml/wiki/%60hifiyaml%60-guide#2-query-string-querystr) to learn more about what is a `querystr`.
 Example:
 ```
@@ -49,14 +49,14 @@ yj dump jedivar.yaml "cost function/background"
 ```
 
 ## 10. `yj drop <file> <querystr>`
-Drop (i.e. remove) a subsection of a super YAML file referred to by `querystr`.    
+Drop (i.e. remove) a yaml block of a super YAML file referred to by `querystr`.    
 Example:
 ```
 yj drop jedivar.yaml "observations/observers"
 ```
 
-## 11. `yj modify <file> <querystr> <new_block(_file)>`
-Modify a subsection of a super YAML file referred to by `querystr` to a new_block from either a string or a file.   
+## 11. `yj modify <file> <querystr> <new_block(string or file)>`
+Modify a yaml block of a super YAML file referred to by `querystr` to a new_block from either a string or a file.   
 Example:
 ```
 # change filename from mpasout.nc to init.nc at cold start cycles
