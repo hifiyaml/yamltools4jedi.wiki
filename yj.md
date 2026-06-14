@@ -5,9 +5,9 @@ This command line tool can:
  - Dump, drop, modify any parts of a super YAML file.    
 
 It is ready to use as long as the [`yamltools4jedi`](https://pypi.org/project/yamltools4jedi/) package is installed in the current Python environment.      
-- **Note1**: `yamltools4jedi` has been pre-installed in the `pyDAmonitor` Python environment on all supported RDHPCS and hence no extra installation is needed. Only need to load the `pyDAmonitor` module using `module load ush/load_pyDAmonitor.sh`.   
-- **Note2**: In platforms other than RDHPCS, if it has not been installed yet, run `pip install yamltools4jedi` to install it.
-- **Note2**: All the following processes are **WYSIWYG**, preserving the exact formatting of the original YAML files.
+- **Note1**: On all supported NOAA RDHPCS, `yamltools4jedi` has been pre-installed in the `pyDAmonitor` Python environment and hence no extra installation work is needed. Just load the `pyDAmonitor` module using `source ush/load_pyDAmonitor.sh`.   
+- **Note2**: In platforms other than NOAA RDHPCS, if it has not been installed yet, run `pip install yamltools4jedi` to install it.
+- **Note3**: All the following processes are **WYSIWYG**, preserving the exact formatting of the original YAML files.
 
 ## 1. `yj split1 <file>` [dirname]
 Split a super YAML files into small pieces per observers.    
@@ -42,7 +42,7 @@ Eg., `yj keepobs jedivar.yaml "t133,q133,uv233"`
 
 ## 9. `yj dump <file> <querystr>`
 Dump a yaml block of a super YAML file referred to by `querystr`.    
-Check [this wiki](https://github.com/hifiyaml/hifiyaml/wiki/%60hifiyaml%60-guide#2-query-string-querystr) to learn more about what is a `querystr`.
+Check [this wiki](https://github.com/hifiyaml/hifiyaml/wiki/%60hifiyaml%60-guide#2-query-string-querystr) to learn more about what is a `querystr`.    
 Example:
 ```
 yj dump jedivar.yaml "cost function/background"
