@@ -1,12 +1,13 @@
 `yj` stands for `y`amltools for `j`edi.   
 This command line tool can:
  - Split, pack, compare super YAML files
- - dump, drop, modify any parts of a super YAML file.    
+ - listobs, removeobs, keepobs to list/remove/only_keep specified observers of a super YAML file.
+ - Dump, drop, modify any parts of a super YAML file.    
 
 It is ready to use as long as the [`yamltools4jedi`](https://pypi.org/project/yamltools4jedi/) package is installed in the current Python environment.      
 - **Note1**: `yamltools4jedi` has been pre-installed in the `pyDAmonitor` Python environment on all supported RDHPCS and hence no extra installation is needed. Only need to load the `pyDAmonitor` module using `module load ush/load_pyDAmonitor.sh`.   
 - **Note2**: In platforms other than RDHPCS, if it has not been installed yet, run `pip install yamltools4jedi` to install it.
-- **Note2**: All the following processes are WYSIWYG, preserving the exact formatting of the original YAML files.
+- **Note2**: All the following processes are **WYSIWYG**, preserving the exact formatting of the original YAML files.
 
 ## 1. `yj split1 <file>`
 Split a super YAML files into small pieces per observers.    
@@ -47,14 +48,14 @@ Example:
 yj dump jedivar.yaml "cost function/background"
 ```
 
-## 11. `yj drop <file> <querystr>`
+## 10. `yj drop <file> <querystr>`
 Drop (i.e. remove) a subsection of a super YAML file referred to by `querystr`.    
 Example:
 ```
 yj drop jedivar.yaml "observations/observers"
 ```
 
-## 12. `yj modify <file> <querystr> <new_block(_file)>`
+## 11. `yj modify <file> <querystr> <new_block(_file)>`
 Modify a subsection of a super YAML file referred to by `querystr` to a new_block from either a string or a file.   
 Example:
 ```
