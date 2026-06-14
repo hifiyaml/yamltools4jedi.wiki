@@ -12,6 +12,7 @@ pip install yamltools4jedi
 
 - [yamltools4jedi Guide](https://github.com/hifiyaml/yamltools4jedi/wiki/yamltools4jedi-guide) — Full usage guide with examples
 - [Under the Hood](https://github.com/hifiyaml/yamltools4jedi/wiki/Under-the-hood) — Backend architecture
+- [Command Line Tool: **yj**](https://github.com/hifiyaml/yamltools4jedi/wiki/yj) - Split, pack, compare super YAML files; dump, drop, modify any parts of a super YAML file.
 
 ## Overview
 
