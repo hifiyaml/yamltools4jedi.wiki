@@ -30,18 +30,22 @@ Compare two super YAML files based on common observers and also show the observe
 Compare two super YAML files based on common observers/filters and also show the observers/filters in one file but NOT in another file.
 
 ## 6. `yj listobs <file>`
-List what observers are available in a super YAML file.
+List what observers are available in a super YAML file.    
+Output to stdout.    
 
 ## 7. `yj removeobs <file> <obs_str> [file2]`
 Remove specified observers from a super YAML file.     
+Output to either stdout or a file if `file2` is provided.    
 Eg., `yj removeobs jedivar.yaml "t120,q120"`
 
 ## 8. `yj keepobs <file> <obs_str> [file2]`
 Only keep specified observers and remove all other observers from a super YAML file.     
+Output to either stdout or a file if `file2` is provided.    
 Eg., `yj keepobs jedivar.yaml "t133,q133,uv233"`
 
 ## 9. `yj dump <file> <querystr>`
-Dump a yaml block of a super YAML file referred to by `querystr`.    
+Dump a yaml block of a super YAML file referred to by `querystr`.   
+Output to stdout.    
 Check [this wiki](https://github.com/hifiyaml/hifiyaml/wiki/%60hifiyaml%60-guide#2-query-string-querystr) to learn more about what is a `querystr`.    
 Example:
 ```
@@ -50,6 +54,7 @@ yj dump jedivar.yaml "cost function/background"
 
 ## 10. `yj drop <file> <querystr>`
 Drop (i.e. remove) a yaml block of a super YAML file referred to by `querystr`.    
+Output to stdout.    
 Example:
 ```
 yj drop jedivar.yaml "observations/observers"
@@ -57,6 +62,7 @@ yj drop jedivar.yaml "observations/observers"
 
 ## 11. `yj modify <file> <querystr> <new_block(string or file)>`
 Modify a yaml block of a super YAML file referred to by `querystr` to a new_block from either a string or a file.   
+Output to stdout.    
 Example:
 ```
 # change filename from mpasout.nc to init.nc at cold start cycles
