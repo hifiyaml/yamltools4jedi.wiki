@@ -52,6 +52,36 @@ Example:
 yj dump jedivar.yaml "cost function/background"
 ```
 
+### JEDI-specific querystr: `#obs[:filter]#[/path/to/a/block]`
+
+For JEDI YAML files, `yj` supports a shorthand syntax that resolves an observer (and optionally a filter) by **name** instead of requiring the numeric index in the `observations/observers/N/...` path.
+
+**Format:**
+```
+#observer_name#/path/to/block
+#observer_name:filter_id#/path/to/block
+```
+
+- `observer_name` — matches against the observer's name in the yaml file, such as aircar_t133, etc 
+- `filter_id` — (optional) matches against the `filter id:` field within the observer's filters
+- `/path/to/block` — (optional) a standard querystr path relative to the resolved observer or filter
+
+**Examples:**
+```bash
+# Dump the action block of the "obsErrorInit" filter in the aircar_t133 observer
+yj dump getkf.yaml "#aircar_t133:obsErrorInit#/action"
+
+# This is equivalent to manually finding the observer index and filter index:
+# yj dump getkf.yaml "observations/observers/19/obs filters/3/action"
+
+# Dump the entire observer block
+yj dump getkf.yaml "#aircar_t133#"
+```
+
+**Notes:**
+- The search for `filter_id` checks `obs filters`, `obs prior filters`, `obs pre filters`, and `obs post filters` and `filter id` should be unique in an observer.
+- If the observer or filter is not found, an error is printed to stderr.
+
 ## 10. `yj drop <file> <querystr>`
 Drop (i.e. remove) a yaml block of a super YAML file referred to by `querystr`.    
 Output to stdout.    
