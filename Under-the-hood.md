@@ -56,8 +56,11 @@ import yamltools4jedi.backend_pyyaml as yj
 
 `get_all_filters(data, pos1, pos2)` scans a range for `"- filter:"` lines. Each filter block is stored with:
 - `category` — the filter type (RejectList, Bounds Check, etc.)
+- `identifier` — the `identifier.name` value, or an empty string if absent
 - `pos1`, `pos2` — line range
 - `block` — the actual lines
+
+Split filenames and `listfilter()` labels use `identifier.name` when present, falling back to `category`. The filename is sanitized and numbered within its filter section (for example, `filter_00_PolygonCheck.yaml`); `listfilter()` omits the `.yaml` suffix.
 
 ### Split Algorithm
 
@@ -67,6 +70,8 @@ import yamltools4jedi.backend_pyyaml as yj
 4. **Level 1:** Write each observer as `<name>.yaml`
 5. **Level 2:** For each observer, write `obsmain.yaml` (observer without filter contents) + individual filter files. Track order in `filterlist.txt`
 6. Write `main.yaml` (everything except observer contents)
+
+`split()` also accepts a standalone obsSpace file beginning with `- obs space:` (possibly after blank lines). Its `main.yaml` contains only any leading blank lines; `pack()` recognizes this as a standalone-observer split and writes the observer without an enclosing `observations/observers` header.
 
 ### Pack Algorithm
 
@@ -93,3 +98,15 @@ re.search(r'&(.+)_' + re.escape(anchor_cat) + r'\b', line)
 This reliably extracts the sensor/instrument/satellite (SIS) name from anchor formats like `&amsua_n15_channels`. The `re.escape(anchor_cat)` ensures category names containing regex-special characters (e.g., future categories with dots or brackets) are matched literally.
 
 Once the SIS is identified, the anchor block is replaced with reformatted data from `satinfo` (comma-delimited, wrapped at N elements per line).
+
+`load_cloudy_radiance_info()` parses `obs_<type>::` blocks into per-channel `cldamt_x0`, `cldamt_x1`, and optional `cldval1` values. `generate_cldamt_anchors(dcSatInfo, dcCldRadInfo, mysis, obstype, spaces="")` aligns clear/cloudy amount arrays with `dcSatInfo[mysis]["channels"]`; channels without a matching entry are filled with `0.000`. The `yj sat_anchors <mysis> [spaces]` CLI operation generates the standard satellite anchors and appends cloud-amount anchors when a matching type is found in `cloudy_radiance_info`.
+
+## Filter and Query APIs
+
+- `listfilter(data, obs_str=None)` prints observer-grouped, split-compatible filter labels. An optional comma- or whitespace-separated `obs_str` selects observers by full YAML name or short name.
+- `removefilter(data, filter_str, obs_str=None)` removes filters matching comma-separated labels from all observers, or only observers selected by full name or short name.
+- `keepfilter(data, filter_str, obs_str=None)` keeps matching filters within selected observers (selected by full name or short name); observers outside `obs_str` are unchanged.
+
+Filter operations use `identifier.name`, falling back to filter category when no identifier is defined. The mutation functions edit the supplied `list[str]` in place and delete matching line spans from greatest to least index so earlier offsets remain valid.
+
+`jedi_query_to_generic(data, querystr)` converts `#observer[:filter_identifier]#[/path]` shorthand to `observations/observers/N/...`. Observer selectors may be the full YAML name or the short name. Filter selectors match `identifier.name`. Generic queries without `#` pass through unchanged; unresolved selectors are reported to stderr and return `None`.

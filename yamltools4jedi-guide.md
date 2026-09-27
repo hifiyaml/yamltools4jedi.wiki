@@ -22,6 +22,9 @@ JEDI super YAML files can be massive (tens of thousands of lines) with dozens of
 - `modify` — Replace a block with new content
 - `split` — Split into individual observer/filter files
 - `pack` — Pack split files into a single YAML
+- `listobs`, `removeobs`, `keepobs` — Inspect or select observers
+- `listfilter`, `removefilter`, `keepfilter` — Inspect or select filters
+- `sat_anchors` — Generate satellite and optional cloudy-radiance anchors
 
 ---
 
@@ -30,7 +33,7 @@ JEDI super YAML files can be massive (tens of thousands of lines) with dozens of
 The `yj` script is the primary command-line interface. Usage:
 
 ```bash
-yj <file> <operation> [querystr] [newblock_file]
+yj <operator> <file|directory> [operator arguments]
 ```
 
 ### Environment Variables
@@ -53,7 +56,7 @@ Extract a specific section to view or save:
 ```bash
 # View an observer's obs space (with dedented output)
 export YJ_DEDENT=true
-yj jedivar.yaml dump "cost function/observations/observers/0/obs space"
+yj dump jedivar.yaml "cost function/observations/observers/0/obs space"
 ```
 
 Output:
@@ -69,7 +72,7 @@ obs space:
 Without dedent (preserves original indentation):
 ```bash
 export YJ_DEDENT=false
-yj jedivar.yaml dump "cost function/observations/observers/0/obs space"
+yj dump jedivar.yaml "cost function/observations/observers/0/obs space"
 ```
 
 Output:
@@ -88,10 +91,10 @@ Remove a section entirely:
 
 ```bash
 # Remove all observers
-yj jedivar.yaml drop "cost function/observations/observers" > no_obs.yaml
+yj drop jedivar.yaml "cost function/observations/observers" > no_obs.yaml
 
 # Remove the static BEC component (for pure 3DEnVAR)
-yj jedivar.yaml drop "cost function/background error/components/0" > envar_only.yaml
+yj drop jedivar.yaml "cost function/background error/components/0" > envar_only.yaml
 ```
 
 ### 3. Modify a Block
@@ -100,10 +103,10 @@ Replace a block with new content:
 
 ```bash
 # Change a single value
-yj jedivar.yaml modify "output/filename" "filename: ana.nc" > ana.yaml
+yj modify jedivar.yaml "output/filename" "filename: ana.nc" > ana.yaml
 
 # Replace a block with content from a file
-yj jedivar.yaml modify "cost function/background error/components/0/covariance" bec_bump.yaml > new_bec.yaml
+yj modify jedivar.yaml "cost function/background error/components/0/covariance" bec_bump.yaml > new_bec.yaml
 ```
 
 ### 4. Split a Super YAML
@@ -112,12 +115,12 @@ Split a massive file into manageable pieces:
 
 **Level 1** — One file per observer:
 ```bash
-yj jedivar.yaml split
+yj split jedivar.yaml
 ```
 
 Creates:
 ```
-split.jedivar.yaml/
+split1.jedivar.yaml/
 ├── main.yaml              # Everything except observers
 ├── obslist.txt            # Observer names, one per line
 ├── adpsfc_t181.yaml       # First observer (complete)
@@ -127,12 +130,12 @@ split.jedivar.yaml/
 
 **Level 2** — One file per observer AND per filter:
 ```bash
-yj jedivar.yaml split2
+yj split2 jedivar.yaml
 ```
 
 Creates:
 ```
-split.jedivar.yaml/
+split2.jedivar.yaml/
 ├── main.yaml
 ├── obslist.txt
 ├── adpsfc_t187/
@@ -145,20 +148,22 @@ split.jedivar.yaml/
 └── ...
 ```
 
+Both split levels also accept a standalone observer/obsSpace YAML beginning with `- obs space:`; leading blank lines are accepted. In level-2 output, filter filenames use `identifier.name` where present, otherwise the filter type. `filterlist.txt` retains the filenames (including `.yaml`) in order.
+
 ### 5. Pack Split Files Back Together
 
 Reassemble into a single YAML:
 
 ```bash
-yj split.jedivar.yaml/ pack
+yj pack split1.jedivar.yaml/
 ```
 
 **Round-trip guarantee:** When you split with default `YJ_DEDENT=false` and pack with default `YJ_PLAIN_PACK=true` (default), the result is byte-for-byte identical to the original.
 
 ```bash
 # Verify round-trip
-yj original.yaml split
-yj split.original.yaml pack result.yaml
+yj split original.yaml
+yj pack split1.original.yaml result.yaml
 diff result.yaml original.yaml  # Should show no differences
 ```
 
@@ -235,7 +240,7 @@ import yamltools4jedi.backend_hifiyaml as yj
 yj.split("jedivar.yaml", level=2, do_dedent=True)
 
 # Pack it back
-yj.pack("split.jedivar.yaml", "packed.yaml", plain_pack=True)
+yj.pack("split1.jedivar.yaml", "packed.yaml", plain_pack=True)
 
 # Parse all observers
 data = hy.load("jedivar.yaml")
@@ -253,7 +258,41 @@ for name, obs in dcObs.items():
 # Load and apply satinfo
 dcSatInfo = yj.load_satinfo()
 yj.update_sat_anchors(data, dcSatInfo)
+
+# List filter filenames; identifier.name is used, falling back to filter type
+yj.listfilter(data, obs_str="t133")
+
+# Remove matching filters in place; observer selection accepts full or short names
+yj.removefilter(data, "PolygonCheck, ObsErrorInit", obs_str="t133")
+
+# Keep only these matching filters inside the selected observers
+yj.keepfilter(data, "PolygonCheck", obs_str="t133")
+
+# Convert JEDI shorthand to a generic hifiyaml query path
+query = yj.jedi_query_to_generic(data, "#aircar_t133:PolygonCheck#/action")
+
+# Generate satellite anchors (satinfo is read from the current directory)
+satinfo = yj.load_satinfo()
+anchors = yj.generate_sat_anchors(satinfo, "atms_npp")
+
+# Load cloudy-radiance parameters and generate cloud-amount anchors
+cloud_info = yj.load_cloudy_radiance_info()
+cloud_anchors = yj.generate_cldamt_anchors(satinfo, cloud_info, "atms_npp", "atms")
 ```
+
+`removeobs`, `keepobs`, `removefilter`, and `keepfilter` mutate the supplied list of YAML lines in place. `removefilter`/`keepfilter` match each filter's `identifier.name`; when it is absent, they match the filter category. `obs_str=None` applies filter selection across all observers. For `removefilter` and `keepfilter`, an optional `obs_str` accepts full observer names or short names. `listfilter` prints observer sections and split-compatible filter labels without the `.yaml` extension; its optional `obs_str` also accepts either form.
+
+`jedi_query_to_generic(data, querystr)` returns an unchanged generic query when no `#` shorthand is present. For JEDI shorthand, observer selection accepts either full or short observer names, and filter selection uses `identifier.name`. If the observer or filter cannot be resolved, the function writes an error to stderr and returns `None`.
+
+### Satellite Anchor CLI
+
+From a directory containing `satinfo`, generate the standard satellite anchors with:
+
+```bash
+yj sat_anchors atms_npp "  "
+```
+
+If `cloudy_radiance_info` is also in the current directory and its observation type matches the SIS name, the CLI appends `cldamt_x0`/`cldamt_x1` anchors. An optional second argument supplies indentation spaces for generated lines.
 
 ---
 
@@ -266,7 +305,7 @@ cd tests
 PYTHONPATH="/path/to/hifiyaml:$(dirname $PWD)" python3 -m pytest test_yamltools4jedi.py -v
 ```
 
-This covers dump, drop, modify, split/pack round-trips, `get_all_obs`, `get_all_filters`, `update_sat_anchors`, GETKF tweaks, and convinfo/satinfo loading.
+This covers dump, drop, modify, split/pack round-trips, observer/filter listing and selection, JEDI query conversion, satellite/cloudy-radiance anchors, GETKF tweaks, and convinfo/satinfo loading.
 
 There is also a legacy shell-based test runner:
 

@@ -21,8 +21,11 @@ JEDI data assimilation configurations can span tens of thousands of lines with d
 - **dump** — Extract and view a specific YAML block
 - **drop** — Remove a block (e.g., drop an observer or a BEC component)
 - **modify** — Replace a block with new content
-- **split** — Split a super YAML into individual observer/filter files
+- **split** — Split a super YAML or standalone observer YAML into observer/filter files
 - **pack** — Pack split files into one JEDI-ready super YAML file
+- **listfilter / removefilter / keepfilter** — Inspect or select filters by identifier (or category fallback)
+- **sat_anchors** — Generate satellite and cloudy-radiance YAML anchors
+- **JEDI query conversion** — Resolve full or short observer names and filter `identifier.name` to generic query paths
 
 Extended operations (via `yjx`):
 - Convert GETKF configs between observer/solver/post modes
